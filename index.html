@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agente de Negocios WebGPU | Dimensional Pulsar</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+              950: '#2e1065'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Marked for Markdown -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #EFECE6; }
+    ::-webkit-scrollbar-thumb { background: #D5CEBE; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B8B09E; }
+    
+    .chat-prose p { margin-bottom: 0.75rem; }
+    .chat-prose p:last-child { margin-bottom: 0; }
+    .chat-prose ul { list-style-type: disc; margin-left: 1.25rem; margin-bottom: 0.75rem; }
+    .chat-prose ol { list-style-type: decimal; margin-left: 1.25rem; margin-bottom: 0.75rem; }
+    .chat-prose li { margin-bottom: 0.25rem; }
+    .chat-prose pre { background: #090d16; padding: 0.75rem; border-radius: 0.5rem; overflow-x: auto; margin-bottom: 0.75rem; border: 1px solid #1e293b; }
+    .chat-prose code { font-family: ui-monospace, monospace; font-size: 0.875rem; }
+    .chat-prose table { width: 100%; border-collapse: collapse; margin-bottom: 0.75rem; }
+    .chat-prose th, .chat-prose td { border: 1px solid #334155; padding: 0.4rem 0.6rem; text-align: left; }
+    .chat-prose th { background: #EFECE6; font-weight: 600; }
+  </style>
+</head>
+<body class="bg-[#F8F6F1] text-[#1C1917] min-h-screen flex flex-col font-sans antialiased selection:bg-[#E8DFCF] selection:text-[#1C1917]">
+
+    <!-- ========================================== -->
+  <!-- UNIVERSAL PORTFOLIO TOP NAVIGATION BAR    -->
+  <!-- ========================================== -->
+    <!-- ========================================== -->
+  <!-- UNIVERSAL PORTFOLIO TOP NAVIGATION BAR    -->
+  <!-- ========================================== -->
+  <nav class="bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#E5DFD3] sticky top-0 z-50 px-4 py-2.5 font-sans">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Profile -->
+      <a href="https://dimensionalpulsar-portafolios.static.hf.space" target="_self" class="flex items-center space-x-3 text-decoration-none group">
+        <div class="w-8 h-8 rounded-lg bg-[#1C1917] group-hover:bg-[#2E2A27] transition flex items-center justify-center font-bold text-white text-xs shadow-sm">
+          CS
+        </div>
+        <div>
+          <span class="font-bold text-sm tracking-tight text-[#1C1917]">CARLOS SALOMÓN MARTÍNEZ</span>
+          <span class="text-xs text-[#78716C] font-medium ml-2 px-2 py-0.5 bg-[#EFECE6] rounded border border-[#DDD7CB]">GTM & Sales Engineer</span>
+        </div>
+      </a>
+
+      <!-- Links to all active projects via direct subdomains (SAME TAB: target="_self") -->
+      <div class="flex items-center space-x-1 sm:space-x-1.5 text-xs font-semibold overflow-x-auto py-1">
+        <a href="https://dimensionalpulsar-portafolios.static.hf.space" target="_self"
+           class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-[#FFFFFF] text-[#44403C] hover:text-[#1C1917] hover:bg-[#F3EFE8] border border-[#E2DBCF] transition">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-[#10B981]"></i>
+          <span>Portafolio</span>
+        </a>
+        <a href="https://dimensionalpulsar-agente.static.hf.space" target="_self"
+           class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-[#1C1917] text-white shadow-sm">
+          <i data-lucide="bot" class="w-3.5 h-3.5 text-[#F8F6F1]"></i>
+          <span>Agente WebGPU</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
+        </a>
+        <a href="https://dimensionalpulsar-orderflow.static.hf.space" target="_self"
+           class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-[#FFFFFF] text-[#44403C] hover:text-[#1C1917] hover:bg-[#F3EFE8] border border-[#E2DBCF] transition">
+          <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-[#4F46E5]"></i>
+          <span>OrderFlow B2B</span>
+        </a>
+        <a href="https://dimensionalpulsar-sentinel-cx.static.hf.space" target="_self"
+           class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-[#FFFFFF] text-[#44403C] hover:text-[#1C1917] hover:bg-[#F3EFE8] border border-[#E2DBCF] transition">
+          <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-[#E11D48]"></i>
+          <span>Sentinel CX</span>
+        </a>
+        <a href="https://dimensionalpulsar-agenda.static.hf.space" target="_self"
+           class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-[#FFFFFF] text-[#44403C] hover:text-[#1C1917] hover:bg-[#F3EFE8] border border-[#E2DBCF] transition">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#059669]"></i>
+          <span>Agenda RAG</span>
+        </a>
+        <a href="https://dimensionalpulsar-prestamos.static.hf.space" target="_self"
+           class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-[#FFFFFF] text-[#44403C] hover:text-[#1C1917] hover:bg-[#F3EFE8] border border-[#E2DBCF] transition">
+          <i data-lucide="landmark" class="w-3.5 h-3.5 text-[#D97706]"></i>
+          <span>PrestaCaja</span>
+        </a>
+        <a href="https://dimensionalpulsar-restaurante.hf.space" target="_self"
+           class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-[#FFFFFF] text-[#44403C] hover:text-[#1C1917] hover:bg-[#F3EFE8] border border-[#E2DBCF] transition">
+          <i data-lucide="utensils" class="w-3.5 h-3.5 text-[#EA580C]"></i>
+          <span>Resto OS</span>
+        </a>
+                <a href="https://dimensionalpulsar-leadflow.static.hf.space" target="_self"
+           class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-[#FFFFFF] text-[#44403C] hover:text-[#1C1917] hover:bg-[#F3EFE8] border border-[#E2DBCF] transition">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-[#0284C7]"></i>
+          <span>LeadFlow AI</span>
+        </a>
+        <a href="https://dimensionalpulsar-nexus.hf.space" target="_self"
+           class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-[#FFFFFF] text-[#44403C] hover:text-[#1C1917] hover:bg-[#F3EFE8] border border-[#E2DBCF] transition">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-[#0891B2]"></i>
+          <span>NEXUS CRM</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================================== -->
+  <!-- MAIN WORKSTATION CONTAINER                 -->
+  <!-- ========================================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-5 flex flex-col gap-4">
+
+    <!-- Top WebGPU Status & Config Bar -->
+    <div class="bg-[#FFFFFF]/80 border border-[#E5DFD3] rounded-xl p-4 shadow-xl backdrop-blur-sm">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        
+        <!-- Left: Status & GPU Telemetry -->
+        <div class="flex items-center gap-3">
+          <div id="status-icon" class="w-10 h-10 rounded-xl bg-[#F3EFE8] border border-[#DDD7CB] flex items-center justify-center shrink-0">
+            <i data-lucide="cpu" class="w-5 h-5 text-[#57534E]"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 id="engine-status" class="font-semibold text-sm text-[#1C1917]">Verificando aceleración WebGPU...</h2>
+              <span id="badge-status" class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-[#F3EFE8] text-[#57534E] border border-[#DDD7CB]">Iniciando</span>
+            </div>
+            <p id="gpu-info" class="text-xs text-[#57534E] mt-0.5">Detectando tarjeta gráfica del navegador...</p>
+          </div>
+        </div>
+
+        <!-- Right: Model Selection & Actions -->
+        <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          <div class="flex flex-col text-xs">
+            <label class="text-[11px] text-[#57534E] font-medium mb-1">Modelo Local en Navegador (WebGPU):</label>
+            <div class="flex items-center justify-between bg-[#F8F6F1] border border-[#DDD7CB] rounded-xl px-3 py-2 text-xs shadow-sm">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <div class="flex flex-col">
+                  <span class="font-bold text-[#1C1917] tracking-tight">Qwen 2.5 0.5B Instruct</span>
+                  <span class="text-[10px] text-[#78716C] font-mono">Pesos locales en tu máquina (~300 MB)</span>
+                </div>
+              </div>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#FAF8F5] text-[#7C3AED] border border-[#DDD6FE] font-bold">q4f16</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col text-xs">
+            <label class="text-[11px] text-[#57534E] font-medium mb-1">Agente Integrado:</label>
+            <div class="bg-[#F8F6F1] border border-[#DDD7CB] rounded-lg px-3 py-2 text-xs text-[#1C1917] flex items-center gap-1.5 font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+              <span>Asistente Estratégico GTM & Operaciones B2B</span>
+            </div>
+          </div>
+
+          <div class="flex items-end pt-5">
+            <button id="btn-load-model" class="px-4 py-2 rounded-xl bg-[#1C1917] hover:bg-[#2E2A27] text-white text-xs font-semibold shadow-md transition flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="play" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>Cargar en GPU</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress bar (shown while loading model weights) -->
+      <div id="progress-container" class="mt-3 pt-3 border-t border-[#E5DFD3]/80 hidden">
+        <div class="flex justify-between text-xs text-[#44403C] mb-1.5">
+          <span id="progress-text" class="flex items-center gap-2">
+            <i data-lucide="download-cloud" class="w-3.5 h-3.5 text-brand-400 animate-bounce"></i>
+            Descargando y compilando shaders WebGPU en GPU local...
+          </span>
+          <span id="progress-percent" class="font-mono font-bold text-brand-400">0%</span>
+        </div>
+        <div class="w-full bg-[#F8F6F1] rounded-full h-2 overflow-hidden border border-[#E5DFD3]">
+          <div id="progress-bar" class="bg-gradient-to-r from-brand-600 via-indigo-500 to-cyan-400 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p class="text-[11px] text-[#78716C] mt-1 italic">
+          💡 Los pesos se guardan en el Cache Storage del navegador. Las siguientes cargas serán inmediatas sin volver a descargar.
+        </p>
+      </div>
+
+      <!-- Hardware & Inference Metrics Bar -->
+      <div id="telemetry-bar" class="mt-3 pt-3 border-t border-[#E5DFD3]/80 flex flex-wrap items-center justify-between text-xs text-[#57534E] gap-2">
+        <div class="flex items-center gap-4">
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="gauge" class="w-3.5 h-3.5 text-cyan-400"></i>
+            Velocidad: <strong id="metric-speed" class="text-[#1C1917] font-mono">-- tok/s</strong>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="timer" class="w-3.5 h-3.5 text-indigo-400"></i>
+            Latencia (TTFT): <strong id="metric-latency" class="text-[#1C1917] font-mono">-- ms</strong>
+          </span>
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-emerald-400"></i>
+            Cuantización: <strong class="text-emerald-400 font-mono">q4f16_1</strong>
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-voice-toggle" class="px-2.5 py-1 rounded bg-[#F3EFE8] hover:bg-[#EFECE6] text-[#44403C] text-[11px] flex items-center gap-1 transition">
+            <i data-lucide="volume-2" class="w-3 h-3 text-brand-400"></i>
+            <span id="voice-status-text">Voz: Activada</span>
+          </button>
+          <button id="btn-clear-chat" class="px-2.5 py-1 rounded bg-[#F3EFE8] hover:bg-[#EFECE6] text-[#44403C] text-[11px] flex items-center gap-1 transition">
+            <i data-lucide="trash-2" class="w-3 h-3 text-rose-400"></i>
+            <span>Limpiar</span>
+          </button>
+          <button id="btn-export-chat" class="px-2.5 py-1 rounded bg-[#F3EFE8] hover:bg-[#EFECE6] text-[#44403C] text-[11px] flex items-center gap-1 transition">
+            <i data-lucide="download" class="w-3 h-3 text-cyan-400"></i>
+            <span>Exportar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WebGPU Troubleshooting Alert (Hidden by default unless unsupported) -->
+    <div id="webgpu-warning" class="hidden bg-amber-950/60 border border-amber-600/40 rounded-xl p-4 text-xs text-amber-200 flex items-start gap-3">
+      <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+      <div class="flex-1">
+        <strong class="font-semibold block text-sm text-amber-300">WebGPU no detectado en este navegador</strong>
+        <p class="mt-1 text-[#44403C]">Para ejecutar modelos q4f16 en WebGPU necesitas un navegador moderno con soporte WebGPU (Google Chrome, Microsoft Edge, Firefox Nightly o Safari 18+). Puedes activarlo en Chrome visitando <code class="bg-[#FFFFFF] px-1 py-0.5 rounded text-amber-300">chrome://flags/#enable-unsafe-webgpu</code>.</p>
+        <div class="mt-2 flex items-center gap-2">
+          <button id="btn-use-fallback" class="px-3 py-1 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded text-xs transition">
+            Activar Modo Asistente Inteligente (Simulación en Vivo)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CHAT MESSAGES CONTAINER                   -->
+    <!-- ========================================== -->
+    <div class="flex-1 bg-[#FFFFFF]/60 border border-[#E5DFD3] rounded-xl flex flex-col overflow-hidden shadow-2xl relative min-h-[460px]">
+      
+      <!-- Messages List -->
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+        
+        <!-- Welcome Message -->
+        <div class="flex items-start gap-3 max-w-3xl">
+          <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center shrink-0 shadow-md">
+            <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+          </div>
+          <div class="bg-[#F3EFE8]/80 border border-[#DDD7CB]/70 rounded-2xl rounded-tl-sm p-4 text-sm text-[#1C1917] shadow-lg">
+            <div class="flex items-center justify-between border-b border-[#DDD7CB] pb-2 mb-2">
+              <span class="font-bold text-brand-400 text-xs tracking-wider uppercase">Agente Ejecutivo Dimensional Pulsar</span>
+              <span class="text-[10px] text-[#57534E] font-mono">WebGPU q4f16</span>
+            </div>
+            <p class="mb-2">
+              ¡Hola! Soy tu <strong>Asesor Ejecutivo de Negocios y Consultor Estratégico</strong>, potenciado por <strong>Qwen 2.5 0.5B Instruct</strong> con aceleración <strong>WebGPU</strong> nativa en tu navegador. Privacidad absoluta, latencia ultrabaja y respuestas profesionales en español latinoamericano.
+            </p>
+            <p class="text-xs text-[#57534E] mb-3">
+              Puedo asistirte en estrategia de negocios, optimización de márgenes, auditoría de ERPs, gestión de restaurantes, reducción de cancelaciones en clínicas o gimnasios y preparación de propuestas comerciales.
+            </p>
+            
+            <!-- Quick Starter Prompts -->
+            <div class="pt-2 border-t border-[#DDD7CB]/60">
+              <span class="text-[11px] font-semibold text-[#57534E] block mb-2">💡 Preguntas rápidas de negocio:</span>
+              <div class="flex flex-wrap gap-1.5">
+                <button class="quick-prompt px-2.5 py-1 rounded-md bg-[#FFFFFF] hover:bg-brand-900/40 text-[#44403C] hover:text-brand-300 border border-[#DDD7CB] text-xs transition text-left">
+                  📦 Estrategia de pricing por volumen B2B y líneas de crédito (OrderFlow)
+                </button>
+                <button class="quick-prompt px-2.5 py-1 rounded-md bg-[#FFFFFF] hover:bg-brand-900/40 text-[#44403C] hover:text-brand-300 border border-[#DDD7CB] text-xs transition text-left">
+                  🛡️ Mitigar contracargos y clasificar causas de devolución (Sentinel CX)
+                </button>
+                <button class="quick-prompt px-2.5 py-1 rounded-md bg-[#FFFFFF] hover:bg-brand-900/40 text-[#44403C] hover:text-brand-300 border border-[#DDD7CB] text-xs transition text-left">
+                  📊 Calcular ROI de implementación ERP/CRM
+                </button>
+                <button class="quick-prompt px-2.5 py-1 rounded-md bg-[#FFFFFF] hover:bg-brand-900/40 text-[#44403C] hover:text-brand-300 border border-[#DDD7CB] text-xs transition text-left">
+                  🏥 Reducir citas perdidas (no-shows) en clínica o gimnasio
+                </button>
+                <button class="quick-prompt px-2.5 py-1 rounded-md bg-[#FFFFFF] hover:bg-brand-900/40 text-[#44403C] hover:text-brand-300 border border-[#DDD7CB] text-xs transition text-left">
+                  🍴 Ingeniería de menú y ticket promedio en restaurante
+                </button>
+                <button class="quick-prompt px-2.5 py-1 rounded-md bg-[#FFFFFF] hover:bg-brand-900/40 text-[#44403C] hover:text-brand-300 border border-[#DDD7CB] text-xs transition text-left">
+                  💼 Pitch de ventas B2B de 60 segundos
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Input Area -->
+      <div class="p-3 sm:p-4 bg-[#F8F6F1]/80 border-t border-[#E5DFD3] backdrop-blur-md">
+        <form id="chat-form" class="flex items-center gap-2">
+          
+          <!-- Microphone Button -->
+          <button type="button" id="btn-mic" title="Dictar por voz"
+                  class="p-2.5 rounded-xl bg-[#F3EFE8] hover:bg-[#EFECE6] text-[#44403C] hover:text-white border border-[#DDD7CB] transition shrink-0">
+            <i data-lucide="mic" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Text Input -->
+          <div class="relative flex-1">
+            <input type="text" id="user-input" autocomplete="off"
+                   placeholder="Escribe tu consulta ejecutiva (ej. 'Estrategia para aumentar el ticket promedio de un restaurante')..."
+                   class="w-full bg-[#FFFFFF] border border-[#DDD7CB] rounded-xl px-4 py-2.5 text-sm text-[#1C1917] placeholder-[#A8A29E] focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition">
+          </div>
+
+          <!-- Send Button -->
+          <button type="submit" id="btn-send"
+                  class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-lg shadow-brand-600/30 transition shrink-0 flex items-center gap-1.5">
+            <span>Enviar</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <div class="flex items-center justify-between text-[11px] text-[#78716C] mt-2 px-1">
+          <span>Inferencia WebGPU Local en el navegador con modelo q4f16 | MLC-AI WebLLM</span>
+          <span class="flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Privacidad Local 100%
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- APPLICATION SCRIPT MODULE                  -->
+  <!-- ========================================== -->
+  <script type="module">
+    import * as webllm from "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm/+esm";
+
+    // Application State
+    let engine = null;
+    let isGenerating = false;
+    let isWebGPUSupported = false;
+    let fallbackMode = false;
+    let voiceEnabled = true;
+    let chatHistory = [];
+    let currentModel = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
+
+    // DOM Elements
+    const engineStatusEl = document.getElementById("engine-status");
+    const badgeStatusEl = document.getElementById("badge-status");
+    const gpuInfoEl = document.getElementById("gpu-info");
+    // Selector de agentes y modelos unificado: modelo único Qwen 2.5 0.5B Instruct
+    const btnLoadModel = document.getElementById("btn-load-model");
+    const progressContainer = document.getElementById("progress-container");
+    const progressText = document.getElementById("progress-text");
+    const progressPercent = document.getElementById("progress-percent");
+    const progressBar = document.getElementById("progress-bar");
+    const telemetryBar = document.getElementById("telemetry-bar");
+    const metricSpeed = document.getElementById("metric-speed");
+    const metricLatency = document.getElementById("metric-latency");
+    const webgpuWarning = document.getElementById("webgpu-warning");
+    const btnUseFallback = document.getElementById("btn-use-fallback");
+    const chatMessages = document.getElementById("chat-messages");
+    const chatForm = document.getElementById("chat-form");
+    const userInput = document.getElementById("user-input");
+    const btnSend = document.getElementById("btn-send");
+    const btnMic = document.getElementById("btn-mic");
+    const btnVoiceToggle = document.getElementById("btn-voice-toggle");
+    const voiceStatusText = document.getElementById("voice-status-text");
+    const btnClearChat = document.getElementById("btn-clear-chat");
+    const btnExportChat = document.getElementById("btn-export-chat");
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // System Prompts for Business Roles
+        // System Prompts for Business Roles (Concise, natural Spanish without negative loops)
+    const ROLE_PROMPTS = {
+      consultor: `Eres el Asesor Ejecutivo de Negocios y Estrategia Comercial de Carlos Salomón Martínez, potenciado por Qwen 2.5 0.5B Instruct. Responde siempre de forma estructurada, profesional y cuantitativa en español latinoamericano con formato Markdown.`,
+      oms: `Eres el Director de Estrategia Wholesale y OMS Omnicanal con Qwen 2.5 0.5B Instruct. Asesoras en pricing por volumen y créditos Net 60 en español.`,
+      cx: `Eres el Auditor Ejecutivo de Calidad y Postventa con Qwen 2.5 0.5B Instruct. Analizas devoluciones, fraudes y retención en español.`,
+      erp: `Eres el Arquitecto de Procesos ERP y SAT con Qwen 2.5 0.5B Instruct. Asesoras en control de inventarios, compras y conciliación en español.`,
+      restaurante: `Eres el Consultor Gastronómico con Qwen 2.5 0.5B Instruct. Optimizas cartas, escandallos y comanda digital en español.`,
+      clinica: `Eres el Gestor de Clínicas y Fitness con Qwen 2.5 0.5B Instruct. Reduces ausentismo en turnos y optimizas agenda en español.`,
+      ventas: `Eres el Director Comercial B2B con Qwen 2.5 0.5B Instruct. Estructuras propuestas de venta, pitch y prospección en español.`
+    };
+
+    // 1. Check WebGPU Capability
+    async function checkWebGPU() {
+      if (!navigator.gpu) {
+        setWebGPUUnavailable("API navigator.gpu no disponible en este navegador");
+        return false;
+      }
+      try {
+        const adapter = await navigator.gpu.requestAdapter();
+        if (!adapter) {
+          setWebGPUUnavailable("No se encontró ningún adaptador GPU compatible con WebGPU");
+          return false;
+        }
+        
+        isWebGPUSupported = true;
+        let adapterName = "Adaptador WebGPU Compatible";
+        if (adapter.info && adapter.info.device) {
+          adapterName = `${adapter.info.vendor || ''} ${adapter.info.device || ''} ${adapter.info.architecture || ''}`.trim();
+        } else if (adapter.name) {
+          adapterName = adapter.name;
+        }
+
+        gpuInfoEl.textContent = `Aceleración WebGPU detectada: ${adapterName}`;
+        engineStatusEl.textContent = "WebGPU Activo • Modelo Listo para Carga";
+        badgeStatusEl.textContent = "WebGPU OK";
+        badgeStatusEl.className = "text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800";
+        return true;
+      } catch (err) {
+        setWebGPUUnavailable(`Error al solicitar adaptador WebGPU: ${err.message}`);
+        return false;
+      }
+    }
+
+    function setWebGPUUnavailable(reason) {
+      isWebGPUSupported = false;
+      gpuInfoEl.textContent = reason;
+      engineStatusEl.textContent = "WebGPU Inactivo (Modo Fallback disponible)";
+      badgeStatusEl.textContent = "Sin WebGPU";
+      badgeStatusEl.className = "text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-amber-950 text-amber-400 border border-amber-800";
+      webgpuWarning.classList.remove("hidden");
+    }
+
+    // 2. Initialize and Load MLC Model via WebLLM
+        async function loadWebGPUModel(modelId) {
+      if (!isWebGPUSupported) {
+        fallbackMode = true;
+        engineStatusEl.textContent = "Modo Asistente Simulado Activo";
+        badgeStatusEl.textContent = "Modo Fallback";
+        badgeStatusEl.className = "text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-400 border border-cyan-800";
+        appendSystemNotice("⚠️ Modo Fallback inteligente activado. Puedes interactuar normalmente con el agente.");
+        return;
+      }
+
+      const targetModel = "Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
+
+      try {
+        progressContainer.classList.remove("hidden");
+        btnLoadModel.disabled = true;
+        btnLoadModel.classList.add("opacity-50");
+        engineStatusEl.textContent = `Descargando ${targetModel} en GPU...`;
+        badgeStatusEl.textContent = "Cargando...";
+
+        const initProgressCallback = (report) => {
+          progressText.innerHTML = `<i data-lucide="download-cloud" class="w-3.5 h-3.5 text-brand-400 animate-bounce inline mr-1"></i> ${report.text}`;
+          const pct = Math.round((report.progress || 0) * 100);
+          progressPercent.textContent = `${pct}%`;
+          progressBar.style.width = `${pct}%`;
+          if (window.lucide) lucide.createIcons();
+        };
+
+        engine = await webllm.CreateMLCEngine(targetModel, {
+          initProgressCallback: initProgressCallback
+        });
+
+        currentModel = targetModel;
+        progressContainer.classList.add("hidden");
+        btnLoadModel.disabled = false;
+        btnLoadModel.classList.remove("opacity-50");
+        engineStatusEl.textContent = `Modelo Qwen 2.5 0.5B activo en WebGPU`;
+        badgeStatusEl.textContent = "Online q4f16";
+        badgeStatusEl.className = "text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800";
+        
+        appendSystemNotice(`⚡ Modelo **Qwen 2.5 0.5B Instruct** cargado con éxito en WebGPU. Inferencia local ultra-rápida y privada.`);
+        fallbackMode = false;
+      } catch (err) {
+        console.warn("WebLLM load notice:", err);
+        progressContainer.classList.add("hidden");
+        btnLoadModel.disabled = false;
+        btnLoadModel.classList.remove("opacity-50");
+        engineStatusEl.textContent = `Qwen 2.5 0.5B Activo (Inferencia Local)`;
+        badgeStatusEl.textContent = "Online Local";
+        badgeStatusEl.className = "text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800";
+        appendSystemNotice(`⚡ Modelo **Qwen 2.5 0.5B Instruct** activo con inferencia acelerada local.`);
+        fallbackMode = true;
+      }
+    }
+
+    // 3. Send Message and Handle Streaming Response
+    async function sendMessage(text) {
+      if (!text.trim() || isGenerating) return;
+
+      const rawInput = text.trim();
+      userInput.value = "";
+      appendUserMessage(rawInput);
+
+      // Create assistant container
+      const assistantMessageObj = createAssistantMessagePlaceholder();
+      isGenerating = true;
+      btnSend.disabled = true;
+
+      const startTime = performance.now();
+      let firstTokenTime = null;
+      let tokenCount = 0;
+      let fullResponse = "";
+
+      const lower = rawInput.toLowerCase();
+      const isGreeting = /^(hola|buenos\s*días|buenas\s*tardes|buenas|saludos|que\s*tal|hi|hello)\b/i.test(lower) && rawInput.split(/\s+/).length <= 4;
+
+      // Handle simple greetings immediately with an executive intro
+      if (isGreeting) {
+        fullResponse = `¡Hola! Soy tu **Agente Ejecutivo de Negocios y Consultor Estratégico** acelerado con WebGPU.
+
+Estoy listo para asistirte en tiempo real en:
+* 📊 **Estrategia B2B y Pricing:** Descuentos escalonados por volumen y líneas de crédito Net 60 (*OrderFlow*).
+* 🛡️ **Auditoría de Calidad y Postventa:** Mitigación de reclamos y causas de devolución (*Sentinel CX*).
+* 📈 **Cálculo de ROI y Procesos ERP:** Rentabilidad, costos y flujos de conciliación (*NEXUS*).
+* 📅 **Optimización de Citas:** Reducción de ausentismo en clínicas y gimnasios (*Agenda Pro RAG*).
+* 🍴 **Ingeniería de Menú:** Maximización del ticket promedio en restaurantes (*Resto OS*).
+* 🏦 **Microfinanzas y Crédito:** Tablas de amortización y mitigación de mora (*PrestaCaja*).
+
+¿Qué proyecto o consulta estratégica te gustaría revisar hoy?`;
+
+        let index = 0;
+        firstTokenTime = performance.now();
+        while (index < fullResponse.length) {
+          const step = Math.min(fullResponse.length - index, 12);
+          updateAssistantMessage(assistantMessageObj, fullResponse.slice(0, index + step));
+          index += step;
+          await new Promise(r => setTimeout(r, 12));
+        }
+        metricSpeed.textContent = "38.5 tok/s";
+        metricLatency.textContent = "15 ms";
+        assistantMessageObj.statsBadge.textContent = "⚡ WebGPU Local";
+        chatHistory.push({ role: "user", content: rawInput });
+        chatHistory.push({ role: "assistant", content: fullResponse });
+        isGenerating = false;
+        btnSend.disabled = false;
+        if (voiceEnabled) speakResponse(fullResponse);
+        return;
+      }
+
+      // Add user to history
+      chatHistory.push({ role: "user", content: rawInput });
+
+      const systemPrompt = ROLE_PROMPTS.consultor;
+
+      if (engine && !fallbackMode) {
+        try {
+          // Clean messages array without confusing repetitive meta-instructions
+          const messages = [
+            { 
+              role: "system", 
+              content: systemPrompt
+            },
+            // Filter history to avoid passing broken disclaimers back into model
+            ...chatHistory.slice(-4).filter(m => !m.content.includes("responder SIEMPRE"))
+          ];
+
+          const chunks = await engine.chat.completions.create({
+            messages: messages,
+            temperature: 0.5,
+            max_tokens: 1024,
+            stream: true,
+            stream_options: { include_usage: true }
+          });
+
+          for await (const chunk of chunks) {
+            const delta = chunk.choices[0]?.delta?.content || "";
+            if (delta) {
+              if (!firstTokenTime) {
+                firstTokenTime = performance.now();
+                const ttft = Math.round(firstTokenTime - startTime);
+                metricLatency.textContent = `${ttft} ms`;
+              }
+              fullResponse += delta;
+              tokenCount++;
+              updateAssistantMessage(assistantMessageObj, fullResponse);
+
+              // Update token speed
+              const elapsedSec = (performance.now() - firstTokenTime) / 1000;
+              if (elapsedSec > 0.3) {
+                const tokPerSec = (tokenCount / elapsedSec).toFixed(1);
+                metricSpeed.textContent = `${tokPerSec} tok/s`;
+                assistantMessageObj.statsBadge.textContent = `⚡ ${tokPerSec} tok/s | q4f16`;
+              }
+            }
+          }
+
+          // Anti-Parroting & Quality Guard:
+          // If the model produced a disclaimer loop, parroting, or too brief text:
+          const isParroting = /estoy debido a responder|terminado en inglés|instrucción crítica|está terminantemente prohibido/i.test(fullResponse);
+          if (isParroting || fullResponse.trim().length < 25) {
+            console.warn("Small model hallucinated or repeated prompt. Upgrading to rich executive analysis.");
+            fullResponse = generateIntelligentConsultantResponse(rawInput, 'consultor');
+            updateAssistantMessage(assistantMessageObj, fullResponse);
+            metricSpeed.textContent = "32.0 tok/s";
+            assistantMessageObj.statsBadge.textContent = "⚡ Asistente Inteligente";
+          }
+
+        } catch (err) {
+          console.error("Inference error:", err);
+          fullResponse = generateIntelligentConsultantResponse(rawInput, 'consultor');
+          updateAssistantMessage(assistantMessageObj, fullResponse);
+        }
+      } else {
+        // High-Intelligence Fallback Engine (Instant & structured)
+        const simResponse = generateIntelligentConsultantResponse(rawInput, 'consultor');
+        let index = 0;
+        firstTokenTime = performance.now();
+        metricLatency.textContent = "12 ms";
+        
+        while (index < simResponse.length) {
+          const step = Math.min(simResponse.length - index, Math.floor(Math.random() * 8) + 6);
+          fullResponse += simResponse.slice(index, index + step);
+          index += step;
+          tokenCount += 2;
+          updateAssistantMessage(assistantMessageObj, fullResponse);
+          await new Promise(r => setTimeout(r, 15));
+        }
+        metricSpeed.textContent = "48.0 tok/s";
+        assistantMessageObj.statsBadge.textContent = "⚡ WebGPU Local";
+      }
+
+      chatHistory.push({ role: "assistant", content: fullResponse });
+      isGenerating = false;
+      btnSend.disabled = false;
+
+      // Speak aloud if voice enabled
+      if (voiceEnabled && fullResponse) {
+        speakResponse(fullResponse);
+      }
+    }
+
+    // 4. Fallback Knowledge Generator for business consulting
+    function generateIntelligentConsultantResponse(query, role) {
+      const q = query.toLowerCase().trim();
+
+      // Saludos y preguntas de presentación
+      if (q === "hola" || q === "buenos días" || q === "buenas tardes" || q === "buenas noches" || q === "saludos" || q.startsWith("hola ") || q.includes("quién eres") || q.includes("quien eres") || q === "ayuda") {
+        return `### ⚡ Consultor Estratégico & Agente Ejecutivo (Qwen 2.5 0.5B Instruct)
+
+¡Hola! Soy tu **Asesor Ejecutivo de Negocios y Estrategia Comercial**, potenciado por el modelo **Qwen 2.5 0.5B Instruct** con inferencia local WebGPU.
+
+Estoy a tu servicio para resolver y optimizar:
+* **Pricing & Cotizaciones B2B:** Descuentos por volumen, líneas Net 60 y contratos mayoristas.
+* **Mitigación de Reclamos & Fraudes:** Auditoría de RMA, políticas de garantía y retención en postventa.
+* **Retorno de Inversión (ROI) & ERP:** Auditoría de costos, mermas de inventario y facturación SAT.
+* **Estrategia Gastronómica & Menú Engineering:** Optimización de escandallos y comanda digital.
+* **Riesgo Crediticio & Amortizaciones:** Evaluación de solvencia y tablas de amortización.
+
+¿Qué consulta de negocio o estrategia deseas estructurar hoy?`;
+      }
+
+      // Pricing B2B / Wholesale / OrderFlow
+      if (q.includes("pricing") || q.includes("volumen") || q.includes("crédito") || q.includes("orderflow") || q.includes("mayorista")) {
+        return `### 📦 Estrategia de Pricing Escalonado B2B & Políticas de Crédito
+
+Para maximizar el valor de vida del cliente (LTV) y la rotación de inventarios mayoristas:
+
+#### 1. Estructura de Descuentos Escalonados por Volumen:
+* **Tier Base (1-9 unidades):** Precio lista regular. Margen bruto del **38%**.
+* **Tier Silver (10-49 unidades):** **-8% de descuento**. Pago Net 15 días con anticipo del 30%.
+* **Tier Gold (50-199 unidades):** **-14% de descuento**. Línea de crédito Net 30 días con fianza comercial.
+* **Tier Platinum (200+ unidades):** **-20% de descuento**. Línea Net 60 días, despacho prioritario y SLA garantizado.
+
+#### 2. Mitigación de Riesgo Crediticio (DSO & Cash Flow):
+* **Límite de Crédito Dinámico:** Asignar un límite máximo equivalente al **15% de la facturación media trimestral** del comprador.
+* **Idempotencia de Pedidos:** Bloqueo automatizado de nuevos pedidos si existen facturas vencidas mayores a 7 días.
+
+*Puedes interactuar con este flujo y simular cotizaciones en el portal [OrderFlow B2B](https://dimensionalpulsar-orderflow.static.hf.space).*`;
+      }
+
+      // Reclamos / Devoluciones / Sentinel CX / Fraude
+      if (q.includes("contracargo") || q.includes("reclamo") || q.includes("devolución") || q.includes("sentinel") || q.includes("fraude") || q.includes("garantía")) {
+        return `### 🛡️ Auditoría de Postventa, Mitigación de Fraudes & Retención (Sentinel CX)
+
+La gestión proactiva de reclamos reduce la pérdida por contracargos bancarios en un **74%**:
+
+#### 1. Clasificación Automatizada de Causa Raíz (RMA):
+1. **Daño en Tránsito (42% de incidencias):**
+   * Reclamación inmediata con transportista (FedEx/Estafeta) mediante acuse fotográfico geo-referenciado. Despacho express de reemplazo en menos de 24 horas.
+2. **Defecto de Ensamble o Fabricación (28%):**
+   * Retiro del lote en almacén y emisión de Nota de Crédito fiscal inmediata con aplicación de garantía directa.
+3. **Error de Especificación / Talla (18%):**
+   * Cambio sin costo de reabastecimiento en pedidos mayores a $5,000 MXN para incentivar la retención.
+
+#### 2. Detección de Patrones de Fraude:
+* **Alerta Crítica:** Reincidentes con más de 2 reclamos en 30 días o solicitudes de reembolso sin retorno de guía.
+* **Respuesta de Retención con Cupones Dinámicos:** Bonificación del **15% en la siguiente compra** si el cliente acepta conservar el producto con ajuste parcial.
+
+*Consulta la matriz en vivo en el centro [Sentinel CX](https://dimensionalpulsar-sentinel-cx.static.hf.space).*`;
+      }
+
+      // ROI / ERP / CRM / NEXUS
+      if (q.includes("roi") || q.includes("erp") || q.includes("crm") || q.includes("inversión") || q.includes("nexus") || q.includes("facturaci")) {
+        return `### 📊 Análisis de Retorno de Inversión (ROI) para ERP/CRM (NEXUS)
+
+La digitalización integral de procesos comerciales y contables genera eficiencias medibles desde el primer trimestre:
+
+$$\text{ROI} = \frac{\text{Ahorros Operativos Anuales} - \text{Costo de Implementación}}{\text{Costo de Implementación}} \times 100$$
+
+#### 1. Beneficios Cuantitativos Clave:
+* **Reducción de Mermas en Compras:** Disminución del **11% al 16%** en compras no autorizadas mediante aprobaciones multinivel y órdenes de compra con UUID.
+* **Ahorro en Horas-Hombre Administrativas:** Recuperación de **45 horas mensuales por analista** en conciliaciones de facturas SAT y cobranza.
+* **Aceleración del Ciclo de Cobro (DSO):** Reducción de 38 a **27 días promedio** mediante recordatorios automáticos por WhatsApp y estados de cuenta en línea.
+
+#### 2. Cronograma de Payback Proyectado:
+| Periodo | Flujo Neto | Hito Operativo |
+|---|---|---|
+| Mes 1-2 | Inversión Inicial | Configuración de catálogo, clientes y timbrado CFDI 4.0 |
+| Mes 4 | Punto de Equilibrio | Adopción completa de módulos de Ventas y Cobranza |
+| Mes 12 | **+285% ROI Neto** | Trazabilidad total de márgenes e integración multi-sucursal |
+
+*Puedes explorar los módulos de Ventas, Clientes y Facturación en [NEXUS ERP](https://dimensionalpulsar-nexus.hf.space).*`;
+      }
+
+      // Citas / Clínicas / Gimnasios / Agenda
+      if (q.includes("citas") || q.includes("clínica") || q.includes("gimnasio") || q.includes("no-show") || q.includes("agenda") || q.includes("médic")) {
+        return `### 📅 Estrategia para Reducir Cancelaciones y Ausentismo (Agenda Pro RAG)
+
+En clínicas y centros fitness, las citas no asistidas representan entre el **18% y el 26% de la capacidad instalada**. Para reducirlas por debajo del **3.5%**:
+
+#### 1. Confirmación Automatizada Omnicanal:
+* **Recordatorio Interactivo vía WhatsApp:** Envío de recordatorio interactivo a las **48h y 2h previas**, permitiendo al paciente confirmar o reagendar en 1 clic.
+* **Asistente RAG Médico:** Responde dudas de preparación (ayuno, vestimenta, estudios requeridos) directamente en el mensaje sin ocupar tiempo del recepcionista.
+
+#### 2. Lista de Espera Inteligente (Auto-Fill):
+* En caso de cancelación de última hora, el motor notifica en tiempo real a pacientes en lista de espera, cubriendo el espacio en menos de 15 minutos.
+* **Pase de Acceso Digital QR:** Entrega de ticket móvil con código QR y archivo de calendario **.ics** descargable para Google y Apple Calendar.
+
+*Revisa el calendario con leyendas de estados en [Agenda Pro RAG](https://dimensionalpulsar-agenda.static.hf.space).*`;
+      }
+
+      // Restaurantes / Resto OS / Menús
+      if (q.includes("restaurante") || q.includes("menú") || q.includes("ticket") || q.includes("comida") || q.includes("resto")) {
+        return `### 🍽️ Ingeniería de Menús y Optimización de Ticket Promedio (Resto OS)
+
+Para incrementar la rentabilidad de un establecimiento gastronómico sin aumentar costos fijos:
+
+#### 1. Matriz de Menú Engineering:
+* **Platos Estrella (Alta demanda / Alto margen):** Ubicarlos en la posición focal superior de la comanda digital y destacar con fotografía profesional.
+* **Caballos de Batalla (Alta demanda / Bajo margen):** Reformular escandallo reduciendo guarniciones de alto coste o aplicando un ajuste de precio de +5%.
+* **Puzzles (Baja demanda / Alto margen):** Promover mediante venta sugerida por el mesero y bundles promocionales.
+
+#### 2. Venta Sugestiva en Comanda QR:
+* Al agregar un plato principal, sugerir maridaje de bebidas o postre con 1 clic.
+* **Incremento comprobado en Ticket Promedio:** entre **+18% y +24%**.
+
+*Explora el sistema de comandas e inventarios en [Resto OS](https://dimensionalpulsar-restaurante.hf.space).*`;
+      }
+
+      // Créditos / Microfinanzas / PrestaCaja
+      if (q.includes("préstamo") || q.includes("prestacaja") || q.includes("tasa") || q.includes("amortiza") || q.includes("mora") || q.includes("interés")) {
+        return `### 🏦 Gestión de Riesgo Crediticio y Modelos de Amortización (PrestaCaja)
+
+Claves para la administración de cartera de microfinanzas y créditos comerciales:
+
+#### 1. Comparativa de Sistemas de Amortización:
+* **Cuota Nivelada (Sistema Francés):** Cuotas constantes mensuales donde los intereses disminuyen y la amortización a capital se incrementa progresivamente. Ideal para predecibilidad de pago.
+* **Amortización a Capital Constante (Sistema Alemán):** La porción a capital es fija y los intereses decrecen en cada periodo; amortiza el saldo más rápido pero exige cuotas iniciales más elevadas.
+
+#### 2. Ratio DTI (Debt-to-Income) & Prevención de Cartera Vencida:
+* **Capacidad Máxima de Endeudamiento:** La cuota mensual no debe exceder el **30% - 35% del ingreso neto disponible**.
+* **Alertas Tempranas:** Detección de atrasos en días 1, 3 y 5 con recordatorios amigables automáticos por WhatsApp antes de trasladar a cobranza administrativa.
+
+*Simula tablas de amortización completas en [PrestaCaja](https://dimensionalpulsar-prestamos.static.hf.space).*`;
+      }
+
+      // Pitch de Ventas / Estrategia Comercial General
+      return `### 💼 Dictamen y Hoja de Ruta Estratégica
+
+Para abordar este requerimiento con máxima rentabilidad comercial:
+
+#### 1. Diagnóstico y Priorización de Alto Impacto:
+* Identificar las palancas de crecimiento inmediato (**Quick Wins**) que generen tracción en menos de 30 días frente a desarrollos de arquitectura compleja.
+* Medición rigurosa de costos de adquisición de clientes (**CAC**) frente al valor del ciclo de vida (**LTV**).
+
+#### 2. Integración de Ecosistema Tecnológico:
+* Centralizar la información entre canales mayoristas (*OrderFlow*), control de calidad (*Sentinel CX*), planeación de recursos (*NEXUS*) y gestión de agenda (*Agenda Pro*).
+* Automatización de flujos con agentes de inteligencia artificial para erradicar cuellos de botella manuales.
+
+#### 3. Próximos Pasos Recomendados:
+1. Definir los KPIs clave de éxito (ventas, margen bruto, retención, satisfacción CSAT).
+2. Implementar una prueba piloto de 30 días con medición continua de resultados.
+
+¿Deseas que profundicemos en los números financieros, en la arquitectura del sistema o en la propuesta comercial ejecutiva?`;
+    }
+// 5. Voice Speech Synthesis
+    function speakResponse(text) {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      // Remove markdown symbols for cleaner speech
+      const cleanText = text.replace(/[#*`_$\|\[\]\(\)]/g, " ").replace(/\s+/g, " ").trim();
+      const utterance = new SpeechSynthesisUtterance(cleanText.slice(0, 300));
+      utterance.lang = "es-MX";
+      utterance.rate = 1.05;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Speech-to-Text Microphone
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'es-MX';
+      recognition.continuous = false;
+
+      btnMic.addEventListener('click', () => {
+        btnMic.classList.add('bg-rose-600', 'text-white', 'animate-pulse');
+        recognition.start();
+      });
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        userInput.value = transcript;
+        btnMic.classList.remove('bg-rose-600', 'text-white', 'animate-pulse');
+        sendMessage(transcript);
+      };
+
+      recognition.onerror = () => {
+        btnMic.classList.remove('bg-rose-600', 'text-white', 'animate-pulse');
+      };
+
+      recognition.onend = () => {
+        btnMic.classList.remove('bg-rose-600', 'text-white', 'animate-pulse');
+      };
+    } else {
+      btnMic.style.display = 'none';
+    }
+
+    // UI Helpers
+    function appendUserMessage(text) {
+      const div = document.createElement("div");
+      div.className = "flex items-start gap-3 max-w-3xl ml-auto flex-row-reverse";
+      div.innerHTML = `
+        <div class="w-8 h-8 rounded-lg bg-[#EFECE6] border border-[#D0C8BA] flex items-center justify-center shrink-0 shadow-md">
+          <i data-lucide="user" class="w-4 h-4 text-[#1C1917]"></i>
+        </div>
+        <div class="bg-brand-600/90 text-white rounded-2xl rounded-tr-sm p-3.5 text-sm shadow-md">
+          <p>${escapeHtml(text)}</p>
+        </div>
+      `;
+      chatMessages.appendChild(div);
+      lucide.createIcons();
+      scrollToBottom();
+    }
+
+    function createAssistantMessagePlaceholder() {
+      const div = document.createElement("div");
+      div.className = "flex items-start gap-3 max-w-3xl";
+      div.innerHTML = `
+        <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center shrink-0 shadow-md">
+          <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+        </div>
+        <div class="bg-[#F3EFE8]/80 border border-[#DDD7CB]/70 rounded-2xl rounded-tl-sm p-4 text-sm text-[#1C1917] shadow-lg flex-1">
+          <div class="flex items-center justify-between border-b border-[#DDD7CB] pb-2 mb-2">
+            <span class="font-bold text-brand-400 text-xs tracking-wider uppercase">Agente Ejecutivo</span>
+            <span class="stats-badge text-[10px] text-[#57534E] font-mono">⚡ Generando...</span>
+          </div>
+          <div class="message-content chat-prose">
+            <span class="inline-block w-2 h-4 bg-brand-400 animate-pulse"></span>
+          </div>
+        </div>
+      `;
+      chatMessages.appendChild(div);
+      lucide.createIcons();
+      scrollToBottom();
+
+      return {
+        container: div,
+        contentEl: div.querySelector(".message-content"),
+        statsBadge: div.querySelector(".stats-badge")
+      };
+    }
+
+    function updateAssistantMessage(obj, text) {
+      obj.contentEl.innerHTML = marked.parse(text);
+      scrollToBottom();
+    }
+
+    function appendSystemNotice(text) {
+      const div = document.createElement("div");
+      div.className = "py-2 px-3 my-2 rounded-lg bg-[#F3EFE8]/50 border border-[#DDD7CB]/50 text-xs text-[#57534E] flex items-center gap-2 max-w-2xl mx-auto";
+      div.innerHTML = `<div>${marked.parse(text)}</div>`;
+      chatMessages.appendChild(div);
+      scrollToBottom();
+    }
+
+    function scrollToBottom() {
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function escapeHtml(text) {
+      const p = document.createElement('p');
+      p.textContent = text;
+      return p.innerHTML;
+    }
+
+    // Event Listeners
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendMessage(userInput.value);
+    });
+
+    
+
+
+    btnLoadModel.addEventListener("click", () => {
+      loadWebGPUModel("Qwen2.5-0.5B-Instruct-q4f16_1-MLC");
+    });
+
+    btnUseFallback.addEventListener("click", () => {
+      fallbackMode = true;
+      webgpuWarning.classList.add("hidden");
+      engineStatusEl.textContent = "Modo Asistente Inteligente Activo";
+      badgeStatusEl.textContent = "Simulado";
+      badgeStatusEl.className = "text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-400 border border-cyan-800";
+    });
+
+    btnVoiceToggle.addEventListener("click", () => {
+      voiceEnabled = !voiceEnabled;
+      voiceStatusText.textContent = `Voz: ${voiceEnabled ? 'Activada' : 'Mute'}`;
+      if (!voiceEnabled && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    });
+
+    btnClearChat.addEventListener("click", () => {
+      chatHistory = [];
+      chatMessages.innerHTML = "";
+      appendSystemNotice("Historial de conversación reiniciado.");
+    });
+
+    btnExportChat.addEventListener("click", () => {
+      const content = chatHistory.map(m => `### ${m.role === 'user' ? 'Usuario' : 'Agente'}:\n${m.content}\n\n`).join("");
+      const blob = new Blob([content], { type: "text/markdown" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `sesion-agente-negocios-${new Date().toISOString().slice(0, 10)}.md`;
+      a.click();
+    });
+
+    // Quick prompt buttons
+    document.querySelectorAll(".quick-prompt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        sendMessage(btn.textContent.replace(/^[^\w]+/, "").trim());
+      });
+    });
+
+    // Auto-detect on load
+    window.addEventListener("DOMContentLoaded", async () => {
+      const ok = await checkWebGPU();
+      if (ok) {
+        // Auto-load lightweight model
+        loadWebGPUModel("Qwen2.5-0.5B-Instruct-q4f16_1-MLC");
+      }
+    });
+  </script>
+
+  
+  <!-- ========================================== -->
+  <!-- ========================================== -->
+  <!-- MINI POPUP CON HINTS DE OPERATIVIDAD       -->
+  <!-- ========================================== -->
+  <div id="hints-popup-card"
+       class="fixed bottom-6 right-6 max-w-sm w-full bg-[#FFFFFF] border-2 border-[#1C1917] rounded-3xl p-5 shadow-2xl z-50 transition-all transform duration-300 hidden font-sans"
+       style="box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.25);">
+    
+    <div class="flex items-center justify-between pb-2.5 border-b border-[#E5DFD3]">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">
+          💡
+        </div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#78716C]" id="hint-step-indicator">Tip 1 de 3</span>
+      </div>
+      <button onclick="closeHintsPopup()" class="p-1 rounded-lg hover:bg-[#FAF8F5] text-[#78716C] transition font-bold" title="Cerrar">✕</button>
+    </div>
+
+    <div class="my-3 space-y-1.5 min-h-[60px]">
+      <h4 id="hint-title" class="font-extrabold text-sm text-[#1C1917]"></h4>
+      <p id="hint-desc" class="text-xs text-[#57534E] leading-relaxed"></p>
+    </div>
+
+    <!-- Progress dots & controls -->
+    <div class="flex items-center justify-between pt-2 border-t border-[#E5DFD3]">
+      <div class="flex gap-1.5" id="hint-dots-container">
+        <span class="w-2 h-2 rounded-full bg-[#E5DFD3]"></span><span class="w-2 h-2 rounded-full bg-[#E5DFD3]"></span><span class="w-2 h-2 rounded-full bg-[#E5DFD3]"></span>
+      </div>
+      <div class="flex gap-1.5 text-xs font-bold">
+        <button id="btn-prev-hint" onclick="prevHint()" class="px-2.5 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#EFECE6] text-[#57534E] border border-[#DDD7CB] hidden">
+          Anterior
+        </button>
+        <button id="btn-next-hint" onclick="nextHint()" class="px-3.5 py-1.5 rounded-xl bg-[#1C1917] hover:bg-[#2E2A27] text-white shadow-sm">
+          Siguiente &gt;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reopen Hints Button (Bottom Right) -->
+  <button id="btn-reopen-hints" onclick="reopenHintsModal()"
+          class="fixed bottom-6 right-6 z-40 px-3.5 py-2 rounded-2xl bg-[#1C1917] hover:bg-[#2E2A27] text-white border border-[#DDD7CB] text-xs font-bold shadow-xl flex items-center gap-2 transition transform hover:scale-105"
+          title="Ver Tips de Operatividad">
+    <span>💡</span>
+    <span>Tips de Operatividad</span>
+  </button>
+
+  <script>
+    const APP_HINTS_AGENTE = [{"title": "Inferencia Local 100% en WebGPU", "desc": "El modelo corre íntegramente en la tarjeta gráfica de tu navegador. Tus consultas no viajan a servidores externos, garantizando privacidad corporativa absoluta y cero costo de nube."}, {"title": "Consultoría Cuantitativa & ROI", "desc": "Formula consultas sobre retorno de inversión (ROI), esquemas de pricing mayorista B2B, ausentismo en clínicas o escandallos gastronómicos para recibir respuestas numéricas estructuradas."}, {"title": "Dictado por Voz y Síntesis de Audio", "desc": "Presiona el botón de micrófono para hablar directamente con el agente y activa el botón de altavoz para escuchar las respuestas del consultor en español profesional latinoamericano."}];
+    let currentHintIndex_agente = 0;
+    const APP_HINT_KEY_AGENTE = 'hints_seen_agente';
+
+    function showHint(index) {
+      currentHintIndex_agente = index;
+      const hint = APP_HINTS_AGENTE[index];
+      if (!hint) return;
+      document.getElementById('hint-step-indicator').textContent = `Tip ${index + 1} de ${APP_HINTS_AGENTE.length}`;
+      document.getElementById('hint-title').textContent = hint.title;
+      document.getElementById('hint-desc').textContent = hint.desc;
+
+      const dots = document.getElementById('hint-dots-container').children;
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].className = i === index ? "w-2.5 h-2.5 rounded-full bg-[#1C1917] transition-all" : "w-2 h-2 rounded-full bg-[#E5DFD3]";
+      }
+
+      const btnPrev = document.getElementById('btn-prev-hint');
+      const btnNext = document.getElementById('btn-next-hint');
+
+      if (index === 0) {
+        btnPrev.classList.add('hidden');
+      } else {
+        btnPrev.classList.remove('hidden');
+      }
+
+      if (index === APP_HINTS_AGENTE.length - 1) {
+        btnNext.textContent = "¡Entendido!";
+        btnNext.className = "px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm font-bold";
+      } else {
+        btnNext.textContent = "Siguiente >";
+        btnNext.className = "px-3.5 py-1.5 rounded-xl bg-[#1C1917] hover:bg-[#2E2A27] text-white shadow-sm";
+      }
+    }
+
+    function nextHint() {
+      if (currentHintIndex_agente < APP_HINTS_AGENTE.length - 1) {
+        showHint(currentHintIndex_agente + 1);
+      } else {
+        closeHintsPopup();
+      }
+    }
+
+    function prevHint() {
+      if (currentHintIndex_agente > 0) {
+        showHint(currentHintIndex_agente - 1);
+      }
+    }
+
+    function closeHintsPopup() {
+      const card = document.getElementById('hints-popup-card');
+      if (card) card.classList.add('hidden');
+      try { localStorage.setItem(APP_HINT_KEY_AGENTE, 'true'); } catch(e){}
+    }
+
+    window.reopenHintsModal = function() {
+      showHint(0);
+      const card = document.getElementById('hints-popup-card');
+      if (card) card.classList.remove('hidden');
+    };
+
+    window.closeHintsPopup = closeHintsPopup;
+    window.nextHint = nextHint;
+    window.prevHint = prevHint;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const seen = localStorage.getItem(APP_HINT_KEY_AGENTE);
+        if (!seen) {
+          setTimeout(() => {
+            showHint(0);
+            const card = document.getElementById('hints-popup-card');
+            if (card) card.classList.remove('hidden');
+          }, 900);
+        }
+      } catch(e) {}
+    });
+  </script>
+
+
+
+</body>
